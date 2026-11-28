@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MediaDrop — Convertí tus videos a MP3 y MP4</title>
+<meta name="description" content="Convertí tus propios videos y audios a MP3 o MP4 en segundos. Gratis, sin cuentas y desde cualquier dispositivo.">
+<meta name="theme-color" content="#0b1020">
+<meta property="og:title" content="MediaDrop — Convertí tus videos a MP3 y MP4">
+<meta property="og:description" content="Convertí tus propios videos y audios a MP3 o MP4. Gratis y sin cuentas.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23567cf4'/%3E%3Cpath d='M50 20v42M32 46l18 18 18-18M28 78h44' stroke='white' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<style>
+:root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#f7f8ff;background:#0b1020;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0%,#26366b 0%,#0b1020 55%) fixed;min-height:100vh}
+main{max-width:850px;margin:auto;padding:28px 20px 70px}
+header{display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:900;font-size:25px}.logo span{color:#7b9dff}
+.pill{border:1px solid #394669;border-radius:40px;padding:8px 13px;color:#c3d0f4;font-size:12px}
+h1{font-size:clamp(36px,7vw,64px);letter-spacing:-2px;margin:70px 0 14px;text-align:center;line-height:1.05}
+h1 em{font-style:normal;color:#8fa9ff}
+.lead{text-align:center;color:#b8c4df;max-width:550px;margin:0 auto 38px;line-height:1.6}
+.panel{background:#171f36;border:1px solid #354361;border-radius:22px;padding:26px;box-shadow:0 20px 60px #0005}
+.tabs{display:flex;gap:10px;margin-bottom:25px}
+.tab{flex:1;background:#222d49;color:#c4cee6;border:0;border-radius:12px;padding:15px;cursor:pointer;font-weight:700;font-size:15px}
+.tab.active{background:#567cf4;color:#fff}
+.section{display:none}.section.active{display:block}
+label{display:block;margin:16px 0 10px;font-weight:700}
+label:first-child{margin-top:0}
+input,select{width:100%;background:#0f172b;color:#fff;border:1px solid #455373;border-radius:12px;padding:15px;font-size:15px}
+input[type=file]{padding:26px 15px;border-style:dashed;cursor:pointer}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #8fa9ff;outline-offset:2px}
+button.primary{background:#6385ff;color:#fff;border:0;border-radius:12px;padding:16px;font-weight:800;width:100%;margin-top:18px;cursor:pointer;font-size:16px}
+button.primary:hover:not(:disabled){background:#7494ff}
+button:disabled{opacity:.6;cursor:not-allowed}
+.hint{color:#a5b2ce;font-size:13px;line-height:1.6;margin-top:12px}
+.notice{background:#2a2540;border:1px solid #5a4d86;color:#d9cffb;border-radius:12px;padding:14px;font-size:14px;line-height:1.6}
+.status{margin-top:18px;min-height:24px;color:#afc1ff;line-height:1.5}
+.status.error{color:#ffb3b3}.status.ok{color:#9be8b4}
+progress{width:100%;height:10px;margin-top:14px;accent-color:#6385ff;display:none}
+progress.show{display:block}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:24px}
+.feature{padding:19px;border:1px solid #2f3c5a;border-radius:16px;background:#141c30}
+.feature b{display:block;margin-bottom:8px}
+.feature p{color:#a5b2ce;font-size:13px;margin:0;line-height:1.5}
+footer{text-align:center;color:#8d9bb9;font-size:12px;margin-top:45px;line-height:1.6}
+@media(max-width:600px){.features{grid-template-columns:1fr}h1{margin-top:45px}.panel{padding:17px}.tabs{flex-direction:column}}
+@media(prefers-reduced-motion:no-preference){button.primary,.tab{transition:background .15s}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="logo">⬇ Media<span>Drop</span></div>
+    <div class="pill">GRATIS · BETA</div>
+  </header>
+
+  <h1>Tu contenido,<br><em>a tu manera.</em></h1>
+  <p class="lead">Convertí tus propios videos y audios a MP3 o MP4, y descargá archivos desde enlaces directos autorizados.</p>
+
+  <div class="panel">
+    <div class="tabs" role="tablist" aria-label="Opciones">
+      <button class="tab active" role="tab" aria-selected="true" aria-controls="convert" id="tab-convert" data-tab="convert">🎬 Convertir archivo</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="link" id="tab-link" data-tab="link">🔗 Desde enlace</button>
+    </div>
+
+    <div id="convert" class="section active" role="tabpanel" aria-labelledby="tab-convert">
+      <form id="convertForm">
+        <label for="file">Seleccioná tu video o audio</label>
+        <input id="file" type="file" accept="video/*,audio/*" required>
+        <p class="hint" id="fileHint">Tamaño máximo: 150 MB. Los archivos temporales se eliminan al terminar.</p>
+        <label for="format">Formato de salida</label>
+        <select id="format">
+          <option value="mp3">MP3 — Audio 192 kbps</option>
+          <option value="mp4">MP4 — Video H.264</option>
+        </select>
+        <button class="primary" type="submit">⚡ Convertir y descargar</button>
+      </form>
+    </div>
+
+    <div id="link" class="section" role="tabpanel" aria-labelledby="tab-link">
+      <div class="notice" id="linkOff" hidden>
+        Las descargas por enlace no están habilitadas en este momento. Podés convertir tus propios archivos desde la otra pestaña.
+      </div>
+      <form id="linkForm">
+        <label for="url">Enlace directo del archivo</label>
+        <input id="url" type="url" inputmode="url" placeholder="https://ejemplo.com/video.mp4" required>
+        <p class="hint">Solo enlaces HTTPS directos y públicos a archivos autorizados. No admite páginas de reproducción, DRM ni enlaces privados.</p>
+        <button class="primary" type="submit">⬇ Descargar archivo</button>
+      </form>
+    </div>
+
+    <progress id="bar" max="100" value="0" aria-label="Progreso"></progress>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="features">
+    <div class="feature"><b>⚡ Conversión real</b><p>Motor FFmpeg en el servidor, sin simulaciones.</p></div>
+    <div class="feature"><b>📱 Para cualquier pantalla</b><p>Interfaz adaptable a celulares y computadoras.</p></div>
+    <div class="feature"><b>🔒 Sin cuentas</b><p>No necesitás registrarte para convertir archivos.</p></div>
+  </div>
+
+  <footer>MediaDrop · Usá únicamente contenido propio o con autorización de descarga.<br>Los archivos se procesan de forma temporal y no se guardan.</footer>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const status = $('#status'), bar = $('#bar');
+let maxMB = 150, busy = false;
+
+function say(msg, kind) { status.textContent = msg; status.className = 'status' + (kind ? ' ' + kind : ''); }
+function setBusy(on) {
+  busy = on;
+  document.querySelectorAll('button.primary').forEach(b => b.disabled = on);
+  if (!on) bar.classList.remove('show');
+}
+function fmtSize(b) { return b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; }
+
+function showTab(name) {
+  document.querySelectorAll('.tab').forEach(t => {
+    const on = t.dataset.tab === name;
+    t.classList.toggle('active', on);
+    t.setAttribute('aria-selected', on);
+  });
+  document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === name));
+  if (!busy) say('');
+}
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => showTab(t.dataset.tab));
+
+// Averigua si el servidor tiene habilitadas las descargas por enlace
+fetch('/api/config').then(r => r.json()).then(cfg => {
+  maxMB = cfg.maxMB || maxMB;
+  if (!cfg.linkEnabled) {
+    $('#linkOff').hidden = false;
+    $('#linkForm').querySelectorAll('input,button').forEach(el => el.disabled = true);
+  }
+}).catch(() => {});
+
+$('#file').addEventListener('change', e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  if (f.size > maxMB * 1048576) { say('⚠ El archivo pesa ' + fmtSize(f.size) + ' y el máximo es ' + maxMB + ' MB.', 'error'); e.target.value = ''; return; }
+  say('Archivo: ' + f.name + ' (' + fmtSize(f.size) + ')');
+});
+
+function send(url, body, isJSON, withProgress) {
+  return new Promise((resolve, reject) => {
+    const x = new XMLHttpRequest();
+    x.open('POST', url);
+    x.responseType = 'blob';
+    if (isJSON) x.setRequestHeader('Content-Type', 'application/json');
+    if (withProgress) {
+      bar.classList.add('show'); bar.value = 0;
+      x.upload.onprogress = e => {
+        if (!e.lengthComputable) return;
+        bar.value = Math.round(e.loaded / e.total * 100);
+        say(bar.value < 100 ? 'Subiendo… ' + bar.value + '%' : 'Convirtiendo… esto puede tardar un poco.');
+      };
+    }
+    x.onerror = () => reject(Error('No se pudo conectar con el servidor. Revisá tu conexión.'));
+    x.ontimeout = () => reject(Error('La operación tardó demasiado.'));
+    x.onload = async () => {
+      if (x.status >= 200 && x.status < 300) return resolve(x);
+      let msg = 'Error del servidor (' + x.status + ').';
+      try { msg = JSON.parse(await x.response.text()).error || msg; } catch {}
+      reject(Error(msg));
+    };
+    x.send(body);
+  });
+}
+
+function saveBlob(x) {
+  const disp = x.getResponseHeader('content-disposition') || '';
+  const name = (disp.match(/filename\*?=(?:UTF-8'')?"?([^";]+)"?/i) || [])[1] || 'mediadrop-descarga';
+  const a = document.createElement('a');
+  const u = URL.createObjectURL(x.response);
+  a.href = u; a.download = decodeURIComponent(name);
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 60000);
+}
+
+async function run(fn) {
+  if (busy) return;
+  setBusy(true);
+  say('Procesando… esto puede tardar un poco.');
+  try { saveBlob(await fn()); say('✓ ¡Archivo listo! Revisá tus descargas.', 'ok'); }
+  catch (e) { say('⚠ ' + e.message, 'error'); }
+  finally { setBusy(false); }
+}
+
+$('#linkForm').onsubmit = e => {
+  e.preventDefault();
+  run(() => send('/api/link', JSON.stringify({url: $('#url').value.trim()}), true, false));
+};
+$('#convertForm').onsubmit = e => {
+  e.preventDefault();
+  const f = $('#file').files[0];
+  if (!f) return say('⚠ Seleccioná un archivo.', 'error');
+  if (f.size > maxMB * 1048576) return say('⚠ El archivo supera ' + maxMB + ' MB.', 'error');
+  const data = new FormData();
+  data.set('format', $('#format').value);   // el campo "format" va antes que "file"
+  data.set('file', f);
+  run(() => send('/api/convert', data, false, true));
+};
+</script>
+</body>
+</html>

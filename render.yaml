@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: mediadrop-app
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # El plan gratis tiene poca RAM/CPU: una conversión a la vez.
+      - key: MAX_JOBS
+        value: "1"
+      # Dejalo vacío para deshabilitar las descargas por enlace.
+      - key: LINK_ALLOWED_HOSTS
+        value: ""
