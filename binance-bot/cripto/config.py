@@ -20,7 +20,7 @@ COMISION = D("0.001")  # 0,10 % por operación; se usa para simular y estimar
 @dataclass(frozen=True)
 class Ajustes:
     # 1. Escáner
-    volumen_minimo: D = D("30000000")  # USDT en 24 h
+    volumen_minimo: D = D("10000000")  # USDT en 24 h
     max_candidatos: int = 20
     # 2. Volumen
     max_cuota_hora: D = D("0.35")

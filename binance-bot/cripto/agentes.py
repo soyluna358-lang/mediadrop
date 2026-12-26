@@ -12,7 +12,7 @@ from .config import MAX_FRACCION_MONEDA, MAX_POSICIONES, Ajustes
 from .registro import Posicion, Registro
 
 # Monedas que siguen al dólar u otro activo: no tiene sentido esperar que suban.
-ESTABLES = {"USDC", "FDUSD", "TUSD", "USDP", "DAI", "USDE", "USD1", "BFUSD", "XUSD", "USDS", "PYUSD", "RLUSD", "BUSD",
+ESTABLES = {"U", "USDC", "FDUSD", "TUSD", "USDP", "DAI", "USDE", "USD1", "BFUSD", "XUSD", "USDS", "PYUSD", "RLUSD", "BUSD",
             "EUR", "EURI", "AEUR", "GBP", "TRY", "BRL", "ARS", "PAXG", "XAUT", "WBTC", "WBETH", "BNSOL"}
 
 

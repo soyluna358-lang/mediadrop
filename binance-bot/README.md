@@ -23,7 +23,7 @@ Límites que no se pueden relajar: 3 posiciones, la mitad del saldo por moneda y
 - El cierre al perder el 25 % es un objetivo, no una garantía: una caída brusca puede superarlo.
 - Las monedas suelen caer a la vez, así que tener varias no protege mucho.
 - **Si el bot está apagado, no vigila nada.**
-- Con 20 $ no compra Bitcoin ni otras monedas caras: el redondeo se comería demasiado.
+- Con 20 $ no compra Bitcoin, BNB ni otras monedas donde el redondeo se comería demasiado.
 
 ## Uso en Windows
 
