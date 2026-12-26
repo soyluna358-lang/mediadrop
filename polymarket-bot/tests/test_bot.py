@@ -57,6 +57,7 @@ def bot(capital=1000, tolera=250, aj=None, datos=None, cuenta=None):
     datos = datos or DatosFalsos()
     reg = Registro(":memory:", silencioso=True)
     reg.nueva_ronda(D(capital), limite_perdida(D(capital), D(tolera)))
+    aj = aj or Ajustes(fraccion_por_operacion=D("0.08"))
     return Orquestador(datos, cuenta or CuentaSimulada(datos), reg, aj, pausa=lambda s: None)
 
 
@@ -101,6 +102,14 @@ def test_la_reserva_respeta_el_limite_aunque_todo_valga_cero():
     for _ in range(5):
         b.ciclo(True)
     assert b.reg.posiciones() and b.reg.efectivo >= D(900)
+
+
+def test_con_20_dolares_y_ajustes_por_defecto_abre_una_posicion_de_5():
+    b = bot(capital=20, tolera=20, aj=Ajustes())
+    for _ in range(4):
+        b.ciclo(True)
+    p, = b.reg.posiciones()
+    assert b.reg.limite == 5 and p.coste == 5 and b.reg.efectivo == 15
 
 
 def test_limite_es_el_menor_entre_lo_tolerado_y_el_25():

@@ -16,7 +16,7 @@ Son programas con reglas fijas, no una IA que improvisa: ante los mismos datos d
 ## Límites que no se pueden relajar
 
 - Máximo 3 posiciones abiertas.
-- Máximo la mitad del saldo en un mercado. Por defecto se usa mucho menos: el 8 %.
+- Máximo la mitad del saldo en un mercado. Por defecto se usa el 25 % (5 $ de 20 $).
 - Se cierra todo al perder el 25 % del capital, o antes si dijiste una cantidad menor. Después no compra más.
 
 Un stop-loss **no garantiza** el precio de venta: un mercado puede saltar de 0,60 a 0 de golpe. Por eso hay
@@ -29,6 +29,8 @@ cambian en `polybot/config.py`.
   ventaja demostrada. Pruébala en papel durante semanas.
 - El análisis de volumen detecta señales; no puede demostrar que el dinero sea real.
 - **Si el bot está apagado, no hay stop-loss.** Necesita un ordenador encendido y con internet.
+- **Argentina:** la justicia ordenó en marzo de 2026 bloquear Polymarket en todo el país. No deposites sin confirmar antes
+  que la situación legal haya cambiado.
 - Polymarket no permite operar desde algunos países. El bot lo comprueba y no compra si estás en uno.
 - Usa una billetera solo para el bot. Si vendes a mano en ella, sus cuentas dejarán de cuadrar.
 - Las comisiones del registro son estimadas; para impuestos usa el historial de Polymarket.

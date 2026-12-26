@@ -36,7 +36,8 @@ class Ajustes:
     spread_relativo_maximo: D = D("0.08")
     profundidad_minima: D = D("500")
     # 4. Asignación
-    fraccion_por_operacion: D = D("0.08")
+    # 25 %: con 20 $ son 5 $ por operación; con menos no se llega al mínimo del exchange.
+    fraccion_por_operacion: D = D("0.25")
     max_cuota_profundidad: D = D("0.10")
     # Si es True, el efectivo nunca baja del suelo (capital - pérdida máxima):
     # aunque todas las posiciones abiertas valgan 0, se respeta el límite.
