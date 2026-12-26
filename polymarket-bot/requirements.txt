@@ -1,0 +1,2 @@
+polymarket-client==0.24.0
+pytest>=8
