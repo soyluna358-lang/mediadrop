@@ -27,6 +27,9 @@ Límites que no se pueden relajar: 3 posiciones, la mitad del saldo por moneda y
 
 ## Uso en Windows
 
+**Lo más fácil:** doble clic en `INICIAR.bat` (20 $ ficticios, cierre total al perder 5 $) y en `INFORME.bat` para ver
+los resultados. Lo que sigue es para hacerlo a mano o con otras cantidades.
+
 Solo necesita Python 3.11 o posterior; no hay que instalar nada más. Desde esta carpeta:
 
 ### 1. Decir cuánto aceptas perder
